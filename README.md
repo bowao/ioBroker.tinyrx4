@@ -105,6 +105,9 @@ Bereits benutzte msg-Variablen:
 * v = Batteriespannung
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a serial port is used twice
+
 ### 1.0.1
 - Optimization for js-controller 3.3
 - Fix for negative temperature values

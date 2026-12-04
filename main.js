@@ -5,6 +5,7 @@ const utils = require('@iobroker/adapter-core');
 
 const SerialPort = require('serialport');
 const Readline = require('@serialport/parser-readline')
+const { registerUsedResource } = require('./lib/usedResources');
 let sPort = null;
 let adapter;
 let calcTimeout;
@@ -497,6 +498,7 @@ function main() {
 
         adapter.log.info('Serialport is open: ' + sPortName + ' with '  + bRate + ' bit/s');
         adapter.setState('info.connection', true, true);
+        registerUsedResource(adapter, 'serialPort', bRate > 0 ? { port: sPortName, baudRate: bRate } : { port: sPortName }).catch(() => {});
 
         const parser = sPort.pipe(new Readline({ delimiter: '\r\n' }));
 
